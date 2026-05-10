@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  
+  --color-primary: #121212;
+  --color-on-primary: #F4F1EE;
+  
+  --color-secondary: #354231;
+  --color-on-secondary: #F4F1EE;
+  
+  --color-background: #F4F1EE;
+  --color-on-background: #121212;
+  
+  --color-surface-container-lowest: #F4F1EE;
+  --color-surface-container-low: #D9D5CF;
+  --color-surface-container: #D9D5CF;
+  --color-surface-container-high: #D9D5CF;
+  --color-surface-container-highest: #D9D5CF;
+  
+  --color-outline: #121212;
+  --color-outline-variant: rgba(18, 18, 18, 0.1);
+  
+  --radius-xl: 0rem; /* Brutalist sharp corners */
+  --radius-full: 9999px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans antialiased;
+  }
+  
+  h1, h2, h3 {
+    @apply font-serif italic;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.brutalist-card {
+  @apply border border-primary bg-background shadow-none rounded-none;
+}
+
+.brutalist-button {
+  @apply border border-primary bg-primary text-on-primary rounded-none transition-all hover:bg-background hover:text-primary active:translate-x-1 active:translate-y-1;
+}
+
+.brutalist-input {
+  @apply border border-primary bg-transparent rounded-none focus:ring-0 focus:border-secondary outline-none;
+}
