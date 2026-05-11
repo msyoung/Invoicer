@@ -14,12 +14,12 @@ const data = [
 
 export default function Dashboard() {
   return (
-    <div className="px-12 pt-10 space-y-12 max-w-4xl mx-auto font-sans">
+    <div className="px-6 md:px-12 pt-10 space-y-12 max-w-4xl mx-auto font-sans">
       {/* Revenue Card */}
       <motion.section 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-secondary p-10 relative overflow-hidden border border-primary"
+        className="bg-secondary p-6 md:p-10 relative overflow-hidden border border-primary"
       >
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <svg width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -32,8 +32,8 @@ export default function Dashboard() {
           </svg>
         </div>
         <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-on-secondary opacity-60 mb-4">Cumulative Revenue</p>
-        <div className="flex flex-col gap-2">
-          <h2 className="text-6xl font-serif italic text-on-secondary tracking-tighter">$128,450.00</h2>
+        <div className="flex flex-col items-center gap-2">
+          <h2 className="text-5xl font-serif italic text-on-secondary tracking-tighter text-center">$128,450.00</h2>
           <div className="flex items-center gap-3">
              <span className="text-[10px] font-bold border border-on-secondary text-on-secondary px-3 py-1">+12% INDEX</span>
           </div>
@@ -47,25 +47,27 @@ export default function Dashboard() {
       </motion.section>
 
       {/* Stats Grid */}
-      <section className="grid grid-cols-2 gap-8">
-        <div className="bg-background border border-primary p-8 relative shadow-none">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <Clock className="w-4 h-4 text-primary" />
-              <div className="w-2 h-2 bg-secondary rounded-full"></div>
-            </div>
-            <p className="text-[9px] uppercase tracking-[0.2em] font-bold text-primary/60">Outstanding</p>
-            <p className="text-3xl font-serif italic text-primary">$14,200</p>
-            <p className="text-[10px] font-bold uppercase text-primary/40">8 units</p>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="bg-background border border-primary p-6 md:p-8 relative shadow-none">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <div className="flex items-center justify-between w-full">
+            <Clock className="w-4 h-4 text-primary" />
+            <div className="w-2 h-2 bg-secondary rounded-full"></div>
           </div>
+          <p className="text-[9px] uppercase tracking-[0.2em] font-bold text-primary/60">Outstanding</p>
+          <p className="text-2xl font-serif italic text-primary w-full">$14,200</p>
+          <p className="text-[10px] font-bold uppercase text-primary/40">8 units</p>
+        </div>
         </div>
         <div className="bg-background border border-primary p-8 shadow-none">
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center gap-2 text-center">
+           <div className="flex items-center w-full">
              <TrendingUp className="w-4 h-4 text-primary" />
-            <p className="text-[9px] uppercase tracking-[0.2em] font-bold text-primary/60">Pending</p>
-            <p className="text-3xl font-serif italic text-primary">$8,940</p>
-            <p className="text-[10px] font-bold uppercase text-primary/40">3 units</p>
-          </div>
+           </div>
+          <p className="text-[9px] uppercase tracking-[0.2em] font-bold text-primary/60">Pending</p>
+          <p className="text-2xl font-serif italic text-primary w-full">$8,940</p>
+          <p className="text-[10px] font-bold uppercase text-primary/40">3 units</p>
+        </div>
         </div>
       </section>
 
@@ -112,7 +114,7 @@ export default function Dashboard() {
       {/* Cash Flow */}
       <section className="space-y-6">
         <h3 className="text-4xl font-serif italic text-primary tracking-tighter border-b border-primary pb-4">Flux</h3>
-        <div className="border border-primary p-10 h-72">
+        <div className="border border-primary p-6 md:p-10 h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data}>
               <XAxis dataKey="name" axisLine={{ stroke: '#121212' }} tickLine={false} tick={{ fontSize: 10, fill: '#121212', fontWeight: 'bold' }} />

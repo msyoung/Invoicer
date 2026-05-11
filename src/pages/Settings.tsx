@@ -8,16 +8,20 @@ import {
   FileOutput, 
   Trash2,
   Save,
-  ChevronsUpDown
+  ChevronsUpDown,
+  Mail
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { motion } from 'motion/react';
+import { useStore } from '../lib/store';
 
 export default function Settings() {
+  const { automationEnabled, setAutomationEnabled } = useStore();
+
   return (
-    <div className="max-w-4xl mx-auto px-12 pt-10 space-y-16 pb-40">
+    <div className="max-w-4xl mx-auto px-6 md:px-12 pt-10 space-y-16 pb-40">
       <header className="border-b border-primary pb-6">
-        <h2 className="text-6xl font-serif italic text-primary tracking-tighter">Settings</h2>
+        <h2 className="text-4xl md:text-6xl font-serif italic text-primary tracking-tighter">Settings</h2>
         <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary/40 mt-1">System Configuration — Workspace Prefs</p>
       </header>
 
@@ -27,17 +31,17 @@ export default function Settings() {
           <Building2 className="w-4 h-4" />
           <h3 className="text-[10px] font-bold uppercase tracking-[0.4em]">Corporate Identity</h3>
         </div>
-        <div className="bg-background border border-primary p-10 space-y-10 shadow-none">
-          <div className="flex items-center gap-10">
+        <div className="bg-background border border-primary p-6 md:p-10 space-y-10 shadow-none">
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
             <div className="relative">
-              <div className="w-28 h-28 border border-primary flex items-center justify-center bg-[#D9D5CF]">
-                 <Building2 className="w-16 h-16 text-primary/10" strokeWidth={0.5} />
+              <div className="w-24 h-24 md:w-28 md:h-28 border border-primary flex items-center justify-center bg-[#D9D5CF]">
+                 <Building2 className="w-12 h-12 md:w-16 md:h-16 text-primary/10" strokeWidth={0.5} />
               </div>
               <button className="absolute -bottom-3 -right-3 bg-primary text-on-primary p-2 border border-primary hover:bg-background hover:text-primary transition-colors">
                 <Edit3 className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 text-center md:text-left">
               <p className="text-2xl font-serif italic text-on-surface leading-none tracking-tighter">Entity Definition</p>
               <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary/40 mt-2">Adjust visual identifier and naming.</p>
             </div>
@@ -85,6 +89,48 @@ United States"
               <label className="text-[9px] font-bold text-primary/40 uppercase tracking-[0.3em]">Typographic Core</label>
               <div className="flex items-center justify-between h-14 px-6 border border-primary">
                 <span className="font-bold text-[10px] tracking-[0.1em] uppercase">Inter Sans</span>
+                <ChevronsUpDown className="w-4 h-4 text-primary" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Automated Reminders */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-3 text-secondary px-1">
+          <Mail className="w-4 h-4" />
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.4em]">Automation Protocols</h3>
+        </div>
+        <div className="bg-background border border-primary p-10 space-y-10 shadow-none">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xl font-serif italic text-on-surface leading-none tracking-tighter">Email Reminders</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary/40 mt-2">Automatically notify clients of pending balances.</p>
+            </div>
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input 
+                type="checkbox" 
+                className="sr-only peer" 
+                checked={automationEnabled}
+                onChange={(e) => setAutomationEnabled(e.target.checked)}
+              />
+              <div className="w-14 h-7 bg-[#D9D5CF] peer-focus:outline-none rounded-none border border-primary peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:border-primary after:border after:h-6 after:w-6 after:transition-all peer-checked:bg-secondary/20"></div>
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="space-y-2">
+              <label className="text-[9px] font-bold text-primary/40 uppercase tracking-[0.3em]">Reminder Cadence</label>
+              <div className="flex items-center justify-between h-14 px-6 border border-primary">
+                <span className="font-bold text-[10px] tracking-[0.1em] uppercase">3 Days Before Due</span>
+                <ChevronsUpDown className="w-4 h-4 text-primary" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <label className="text-[9px] font-bold text-primary/40 uppercase tracking-[0.3em]">Overdue Frequency</label>
+              <div className="flex items-center justify-between h-14 px-6 border border-primary">
+                <span className="font-bold text-[10px] tracking-[0.1em] uppercase">Weekly post-deadline</span>
                 <ChevronsUpDown className="w-4 h-4 text-primary" />
               </div>
             </div>

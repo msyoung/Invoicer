@@ -29,15 +29,15 @@ export default function Layout({ children, activeTab, setActiveTab, title }: Lay
   return (
     <div className="min-h-screen flex flex-col bg-background">
       {/* Header */}
-      <header className="bg-background sticky top-0 z-50 flex justify-between items-center w-full px-12 h-20 border-b border-primary">
-        <div className="flex items-center gap-4">
+      <header className="bg-background sticky top-0 z-50 flex justify-between items-center w-full px-6 md:px-12 h-20 border-b border-primary">
+        <div className="flex items-center gap-2 md:gap-4">
           <button className="hover:opacity-70 transition-opacity p-2 flex items-center justify-center">
-            <Menu className="w-6 h-6 text-primary" />
+            <Menu className="w-5 h-5 md:w-6 md:h-6 text-primary" />
           </button>
-          <h1 className="text-xl font-bold tracking-tighter uppercase italic text-primary">{title || 'Financier'}</h1>
+          <h1 className="text-lg md:text-xl font-bold tracking-tighter uppercase italic text-primary">{title || 'Financier'}</h1>
         </div>
         <button className="hover:opacity-70 transition-opacity p-2 rounded-full flex items-center justify-center border border-primary">
-          <UserCircle className="w-6 h-6 text-primary" />
+          <UserCircle className="w-5 h-5 md:w-6 md:h-6 text-primary" />
         </button>
       </header>
 

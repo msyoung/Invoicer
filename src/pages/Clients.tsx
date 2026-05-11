@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, MoreVertical, Plus, Building2, Store, Apartment, Architecture } from 'lucide-react';
+import { Search, MoreVertical, Plus, Building2, Store, Building, PencilRuler } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { motion } from 'motion/react';
 
@@ -14,8 +14,8 @@ interface ClientCardProps {
 const icons = {
   business: Building2,
   store: Store,
-  apartment: Building2, // Reusing for apartment
-  architecture: Building2, // Reusing for architecture or custom
+  apartment: Building,
+  architecture: PencilRuler,
 };
 
 const bgColors = {
@@ -59,14 +59,14 @@ function ClientCard({ name, contact, email, type, isNew }: ClientCardProps) {
 
 export default function Clients() {
   return (
-    <div className="px-12 pt-10 pb-32 max-w-4xl mx-auto space-y-12">
+    <div className="px-6 md:px-12 pt-10 pb-32 max-w-4xl mx-auto space-y-12">
       {/* Header */}
-      <div className="flex justify-between items-end border-b border-primary pb-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-primary pb-6 gap-6 md:gap-0">
         <div>
-          <h2 className="text-6xl font-serif italic text-primary tracking-tighter">Clients</h2>
+          <h2 className="text-4xl md:text-6xl font-serif italic text-primary tracking-tighter">Clients</h2>
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/40 mt-1">Registry of Professional Affiliates</p>
         </div>
-        <button className="bg-primary text-on-primary px-6 py-3 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] transition-all hover:bg-background hover:text-primary border border-primary shadow-[4px_4px_0px_0px_rgba(18,18,18,0.1)]">
+        <button className="bg-primary text-on-primary px-6 py-3 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] transition-all hover:bg-background hover:text-primary border border-primary shadow-[4px_4px_0px_0px_rgba(18,18,18,0.1)] w-full md:w-auto justify-center">
           <Plus className="w-3 h-3" />
           Enrolment
         </button>

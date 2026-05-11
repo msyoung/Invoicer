@@ -5,6 +5,7 @@
 
 import { useState } from 'react';
 import Layout from './components/Layout';
+import AutomationManager from './components/AutomationManager';
 import Dashboard from './pages/Dashboard';
 import Proposals from './pages/Proposals';
 import NewProposal from './pages/NewProposal';
@@ -68,38 +69,44 @@ export default function App() {
 
   if (isWizardPage) {
     return (
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -20 }}
-          transition={{ duration: 0.2 }}
-        >
-          {renderContent()}
-        </motion.div>
-      </AnimatePresence>
+      <>
+        <AutomationManager />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.2 }}
+          >
+            {renderContent()}
+          </motion.div>
+        </AnimatePresence>
+      </>
     );
   }
 
   return (
-    <Layout 
-      activeTab={activeTab} 
-      setActiveTab={handleTabChange}
-      title={titles[activeTab]}
-    >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.2 }}
-        >
-          {renderContent()}
-        </motion.div>
-      </AnimatePresence>
-    </Layout>
+    <>
+      <AutomationManager />
+      <Layout 
+        activeTab={activeTab} 
+        setActiveTab={handleTabChange}
+        title={titles[activeTab]}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+          >
+            {renderContent()}
+          </motion.div>
+        </AnimatePresence>
+      </Layout>
+    </>
   );
 }
 

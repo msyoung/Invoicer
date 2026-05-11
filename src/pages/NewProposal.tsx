@@ -13,21 +13,21 @@ export default function NewProposal({ onBack }: NewProposalProps) {
   return (
     <div className="min-h-screen bg-background flex flex-col font-sans">
       {/* Top Bar */}
-      <header className="bg-background sticky top-0 z-50 flex justify-between items-center w-full px-12 h-20 border-b border-primary">
-        <div className="flex items-center gap-4">
+      <header className="bg-background sticky top-0 z-50 flex justify-between items-center w-full px-6 md:px-12 h-20 border-b border-primary">
+        <div className="flex items-center gap-2 md:gap-4">
           <button onClick={onBack} className="hover:opacity-70 transition-opacity p-2 flex items-center justify-center">
-            <ArrowLeft className="w-6 h-6 text-primary" />
+            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6 text-primary" />
           </button>
-          <h1 className="text-xl font-bold tracking-tighter uppercase italic text-primary underline decoration-secondary decoration-2 underline-offset-4">New Proposal</h1>
+          <h1 className="text-lg md:text-xl font-bold tracking-tighter uppercase italic text-primary underline decoration-secondary decoration-2 underline-offset-4">New Proposal</h1>
         </div>
         <div className="flex items-center gap-2">
           <button className="hover:opacity-70 transition-opacity p-2 flex items-center justify-center border border-primary">
-            <MoreVertical className="w-6 h-6 text-primary" />
+            <MoreVertical className="w-5 h-5 md:w-6 md:h-6 text-primary" />
           </button>
         </div>
       </header>
 
-      <main className="flex-1 px-12 py-10 max-w-4xl mx-auto w-full pb-40">
+      <main className="flex-1 px-6 md:px-12 py-10 max-w-4xl mx-auto w-full pb-44">
         {/* Progress Stepper */}
         <div className="mb-12">
           <div className="flex items-center justify-between relative mb-4">
@@ -46,7 +46,7 @@ export default function NewProposal({ onBack }: NewProposalProps) {
 
         <form className="space-y-10">
           {/* Client Selection */}
-          <section className="bg-background p-10 border border-primary shadow-none">
+          <section className="bg-background p-6 md:p-10 border border-primary shadow-none">
             <h2 className="text-xl font-serif italic text-primary mb-6 flex items-center gap-3">
               <UserPlus className="w-5 h-5 text-secondary" />
               Client Definition
@@ -72,7 +72,7 @@ export default function NewProposal({ onBack }: NewProposalProps) {
           </section>
 
           {/* Proposal Identity */}
-          <section className="bg-background p-10 border border-primary shadow-none">
+          <section className="bg-background p-6 md:p-10 border border-primary shadow-none">
             <h2 className="text-xl font-serif italic text-primary mb-6 flex items-center gap-3">
               <FileText className="w-5 h-5 text-secondary" />
               Subject
@@ -143,7 +143,7 @@ export default function NewProposal({ onBack }: NewProposalProps) {
           </section>
 
           {/* Terms & Conditions */}
-          <section className="bg-background p-10 border border-primary shadow-none">
+          <section className="bg-background p-6 md:p-10 border border-primary shadow-none">
             <h2 className="text-xl font-serif italic text-primary mb-6 flex items-center gap-3">
               <Gavel className="w-5 h-5 text-secondary" />
               Protocols
@@ -158,13 +158,13 @@ export default function NewProposal({ onBack }: NewProposalProps) {
       </main>
 
       {/* Fixed Action Bar */}
-      <div className="fixed bottom-0 left-0 w-full px-12 py-8 bg-background border-t border-primary grid grid-cols-2 gap-8 z-40 shadow-none h-32 items-center">
-        <button className="flex items-center justify-center gap-3 h-16 border border-primary text-primary font-bold text-[10px] uppercase tracking-[0.4em] hover:bg-primary hover:text-on-primary transition-all shadow-[4px_4px_0px_0px_rgba(18,18,18,0.1)]">
-          <Save className="w-4 h-4" />
+      <div className="fixed bottom-0 left-0 w-full px-6 md:px-12 py-4 md:py-8 bg-background border-t border-primary grid grid-cols-2 gap-4 md:gap-8 z-40 shadow-none h-28 md:h-32 items-center">
+        <button className="flex items-center justify-center gap-2 md:gap-3 h-14 md:h-16 border border-primary text-primary font-bold text-[9px] md:text-[10px] uppercase tracking-[0.2em] md:tracking-[0.4em] hover:bg-primary hover:text-on-primary transition-all shadow-[4px_4px_0px_0px_rgba(18,18,18,0.1)]">
+          <Save className="w-3 h-3 md:w-4 md:h-4" />
           Archive Draft
         </button>
-        <button className="flex items-center justify-center gap-3 h-16 bg-primary text-on-primary font-bold text-[10px] uppercase tracking-[0.4em] shadow-[8px_8px_0px_0px_rgba(18,18,18,0.1)] hover:bg-secondary transition-all active:translate-x-1 active:translate-y-1">
-          <Send className="w-4 h-4" />
+        <button className="flex items-center justify-center gap-2 md:gap-3 h-14 md:h-16 bg-primary text-on-primary font-bold text-[9px] md:text-[10px] uppercase tracking-[0.2em] md:tracking-[0.4em] shadow-[8px_8px_0px_0px_rgba(18,18,18,0.1)] hover:bg-secondary transition-all active:translate-x-1 active:translate-y-1">
+          <Send className="w-3 h-3 md:w-4 md:h-4" />
           Transmit Agreement
         </button>
       </div>
